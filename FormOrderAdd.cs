@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-using System.Data;
+﻿using masterskayaAppWinForms.Data;
 
 namespace masterskayaAppWinForms
 {
@@ -16,33 +6,27 @@ namespace masterskayaAppWinForms
     {
         public int OrderTotalPrice => int.TryParse(textBoxTotalPrice.Text, out int v) ? v : 0;
         public int OrderCarId => comboBoxCar.SelectedValue is int id ? id : 1;
-        public string OrderCarName => comboBoxCar.Text;
         public int OrderEmployeeId => comboBoxEmployee.SelectedValue is int id ? id : 1;
-        public string OrderEmployeeName => comboBoxEmployee.Text;
         public int OrderServiceId => comboBoxService.SelectedValue is int id ? id : 1;
-        public string OrderServiceName => comboBoxService.Text;
 
-        public FormOrderAdd(DataTable carsTable, DataTable employeesTable, DataTable servicesTable)
+        internal FormOrderAdd(List<car> carsList, List<employee> employeesList, List<service> servicesList)
         {
             InitializeComponent();
 
-            comboBoxCar.DataSource = carsTable.AsEnumerable()
-                .Where(r => r.RowState != DataRowState.Deleted)
-                .Select(r => new { Id = r.Field<int>("Id"), Name = $"{r["Brand"]} ({r["Number"]})" })
+            comboBoxCar.DataSource = carsList
+                .Select(c => new { Id = c.id_car, Name = $"{c.brand} ({c.number})" })
                 .ToList();
             comboBoxCar.DisplayMember = "Name";
             comboBoxCar.ValueMember = "Id";
 
-            comboBoxEmployee.DataSource = employeesTable.AsEnumerable()
-                .Where(r => r.RowState != DataRowState.Deleted)
-                .Select(r => new { Id = r.Field<int>("Id"), Name = $"{r["LastName"]} {r["FirstName"]}" })
+            comboBoxEmployee.DataSource = employeesList
+                .Select(e => new { Id = e.id_empl, Name = $"{e.LastName} {e.FirstName}" })
                 .ToList();
             comboBoxEmployee.DisplayMember = "Name";
             comboBoxEmployee.ValueMember = "Id";
 
-            comboBoxService.DataSource = servicesTable.AsEnumerable()
-                .Where(r => r.RowState != DataRowState.Deleted)
-                .Select(r => new { Id = r.Field<int>("Id"), Name = $"{r["Name"]}" })
+            comboBoxService.DataSource = servicesList
+                .Select(s => new { Id = s.id_service, Name = s.name })
                 .ToList();
             comboBoxService.DisplayMember = "Name";
             comboBoxService.ValueMember = "Id";

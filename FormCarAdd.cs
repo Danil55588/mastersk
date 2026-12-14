@@ -1,37 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-using System.Data;
+﻿using masterskayaAppWinForms.Data;
 
 namespace masterskayaAppWinForms
 {
     public partial class FormCarAdd : Form
     {
-        public string CarBrand => textBoxBrand.Text;
+        public string CarBrand => textBoxBrand.Text.Trim();
         public int ClientId => comboBoxClient.SelectedValue is int id ? id : 1;
-        public string ClientDisplayName => comboBoxClient.Text;
-        public string CarNumber => textBoxNumber.Text;
+        public string CarNumber => textBoxNumber.Text.Trim();
         public int CarYear => int.TryParse(textBoxYear.Text, out int v) ? v : 2024;
         public int CarModel => int.TryParse(textBoxModel.Text, out int v) ? v : 1;
 
-        public FormCarAdd(DataTable clientsTable)
+        internal FormCarAdd(List<client> clientsList)
         {
             InitializeComponent();
 
-            var items = clientsTable.AsEnumerable()
-                .Where(r => r.RowState != DataRowState.Deleted)
-                .Select(r => new
-                {
-                    Id = r.Field<int>("Id"),
-                    FullName = $"{r["LastName"]} {r["FirstName"]}"
-                }).ToList();
+            var items = clientsList.Select(c => new
+            {
+                Id = c.id_client,
+                FullName = $"{c.LastName} {c.FirstName}"
+            }).ToList();
 
             comboBoxClient.DataSource = items;
             comboBoxClient.DisplayMember = "FullName";
