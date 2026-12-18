@@ -213,6 +213,14 @@ namespace masterskayaAppWinForms
                 chartsForm.ShowDialog(this);
             };
             menuStrip1.Items.Add(menuCharts);
+            var menuReport = new ToolStripMenuItem("Отчёты");
+            menuReport.Click += (s, e) =>
+            {
+                using var reportForm = new FormReport();
+                reportForm.ShowDialog(this);
+            };
+            menuStrip1.Items.Add(menuReport);
+
 
             toolStripMenuItem3.Click += (s, e) => Application.Exit();
             toolStripMenuItem4.Click += (s, e) =>

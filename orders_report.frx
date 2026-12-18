@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.CreatorVersion="2026.2.0.0">
+	<Dictionary>
+		<BusinessObjectDataSource Name="Orders" ReferenceName="Orders" DataType="System.Int32" Enabled="true">
+			<Column Name="Id" DataType="System.Int32"/>
+			<Column Name="CarName" DataType="System.String"/>
+			<Column Name="ServiceName" DataType="System.String"/>
+			<Column Name="TotalPrice" DataType="System.Int32"/>
+		</BusinessObjectDataSource>
+		<Parameter Name="EmployeeName" DataType="System.String" AsString=""/>
+	</Dictionary>
+	<ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+		<ReportTitleBand Name="ReportTitle1" Width="718.2" Height="37.8"/>
+		<PageHeaderBand Name="PageHeader1" Top="41.8" Width="718.2" Height="47.25">
+			<TextObject Name="Text6" Left="37.8" Top="9.45" Width="642.6" Height="18.9" Text="Ведомость выполненных заказов сотрудника: [EmployeeName]" HorzAlign="Center" Font="Arial, 11pt, style=Bold"/>
+			<ChildBand Name="Child1" Top="93.05" Width="718.2" Height="28.35">
+				<TableObject Name="Table1" Left="18.9" Top="9.45" Width="680.4" Height="18.9">
+					<TableColumn Name="Column1" Width="80"/>
+					<TableColumn Name="Column2" Width="220"/>
+					<TableColumn Name="Column3" Width="260.4"/>
+					<TableColumn Name="Column4" Width="120"/>
+					<TableRow Name="Row1">
+						<TableCell Name="Cell1" Border.Lines="All" Text="ID заказа" HorzAlign="Center" Font="Arial, 10pt, style=Bold"/>
+						<TableCell Name="Cell2" Border.Lines="All" Text="Автомобиль" HorzAlign="Center" Font="Arial, 10pt, style=Bold"/>
+						<TableCell Name="Cell3" Border.Lines="All" Text="Услуга" HorzAlign="Center" Font="Arial, 10pt, style=Bold"/>
+						<TableCell Name="Cell4" Border.Lines="All" Text="Цена (руб.)" HorzAlign="Center" Font="Arial, 10pt, style=Bold"/>
+					</TableRow>
+				</TableObject>
+			</ChildBand>
+		</PageHeaderBand>
+		<DataBand Name="Data1" Top="125.4" Width="718.2" Height="22" DataSource="Orders">
+			<TableObject Name="Table2" Left="18.9" Width="680.4" Height="22" Border.Lines="All">
+				<TableColumn Name="Column5" Width="80"/>
+				<TableColumn Name="Column6" Width="220"/>
+				<TableColumn Name="Column7" Width="260.4"/>
+				<TableColumn Name="Column8" Width="120"/>
+				<TableRow Name="Row2">
+					<TableCell Name="Cell5" Border.Lines="Right" Text="[Orders.Id]" HorzAlign="Center" Font="Arial, 10pt"/>
+					<TableCell Name="Cell6" Border.Lines="Right" Text="[Orders.CarName]" HorzAlign="Center" Font="Arial, 10pt"/>
+					<TableCell Name="Cell7" Border.Lines="Right" Text="[Orders.ServiceName]" HorzAlign="Center" Font="Arial, 10pt"/>
+					<TableCell Name="Cell8" Text="[Orders.TotalPrice]" HorzAlign="Center" Font="Arial, 10pt"/>
+				</TableRow>
+			</TableObject>
+		</DataBand>
+		<PageFooterBand Name="PageFooter1" Top="151.4" Width="718.2" Height="56.7">
+			<TextObject Name="Text7" Left="18.9" Top="18.9" Width="150" Height="18.9" Text="Дата: [Date]" HorzAlign="Left" Font="Arial, 10pt, style=Bold"/>
+			<TextObject Name="Text9" Left="444.15" Top="18.9" Width="255" Height="18.9" Text="Страница [Page#] / [TotalPages#]" HorzAlign="Right" Font="Arial, 10pt, style=Bold"/>
+		</PageFooterBand>
+	</ReportPage>
+</Report>
