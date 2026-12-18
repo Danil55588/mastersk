@@ -4,6 +4,9 @@
     <Compile Update="FormCarAdd.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="FormCharts.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="FormClientAdd.cs">
       <SubType>Form</SubType>
     </Compile>

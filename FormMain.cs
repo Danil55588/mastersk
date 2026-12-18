@@ -206,6 +206,14 @@ namespace masterskayaAppWinForms
 
         private void BindEvents()
         {
+            var menuCharts = new ToolStripMenuItem("Диаграммы");
+            menuCharts.Click += (s, e) =>
+            {
+                using var chartsForm = new FormCharts();
+                chartsForm.ShowDialog(this);
+            };
+            menuStrip1.Items.Add(menuCharts);
+
             toolStripMenuItem3.Click += (s, e) => Application.Exit();
             toolStripMenuItem4.Click += (s, e) =>
             {
